@@ -1,0 +1,45 @@
+# LocalLLM Hub - Default Configuration
+# Copy this file and modify for your setup
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  log_level: "INFO"
+  cors_enabled: true
+  dashboard_enabled: false
+
+resource:
+  max_gpu_memory_mb: 8192
+  max_cpu_memory_mb: 16384
+  auto_unload_minutes: 30
+  max_concurrent_requests: 10
+
+router:
+  strategy: "smart"  # smart | round-robin | priority
+  default_model: "auto"
+  fallback_enabled: true
+  request_timeout: 120
+
+# Add your models here
+models:
+  # Example: Ollama model
+  # - name: "llama3-8b"
+  #   backend: "ollama"
+  #   model_id: "llama3:8b"
+  #   capabilities:
+  #     - "chat"
+  #     - "code"
+  #   context_length: 8192
+  #   priority: 10
+  #   description: "Meta Llama 3 8B via Ollama"
+
+  # Example: llama.cpp model
+  # - name: "my-gguf-model"
+  #   backend: "llama-cpp"
+  #   model_path: "./models/my-model.gguf"
+  #   capabilities:
+  #     - "chat"
+  #   context_length: 4096
+  #   priority: 5
+  #   description: "Custom GGUF model via llama.cpp"
